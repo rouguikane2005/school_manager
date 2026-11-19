@@ -1,29 +1,17 @@
-"""
-URL configuration for school_project project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
-from django.urls import path
-from django.contrib import admin
-from django.urls import path
-from students.views import home, student_list, student_detail
-
-
+from django.urls import path, include
+from students.views import home, student_list, student_detail, students_by_class, teacher_list, liste_des_professeurs
+from students.views import home, student_list, student_detail, about
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", home),
-    path('students/', student_list),
-    path('students/<int:id>/', student_detail),
+    path("", home, name='home'),
+    path('students/', student_list, name='student_list'),
+    path('students/<int:id>/', student_detail, name='student_detail'),
+    path('about/', about, name='about'),
+    path('classe/<str:classe>/', students_by_class,
+name='students_by_class'),
+path('teacher/', teacher_list, name='teacher_list'),
+path('teachers/', teacher_list, name='teachers_list'),
+path('enseignant/', liste_des_professeurs, name='enseignant'),
+path('enseignants/', liste_des_professeurs, name='enseignants'),
 ]
