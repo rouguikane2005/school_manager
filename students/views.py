@@ -1,8 +1,8 @@
+from django.contrib import messages
 from django.db.models import Q
+from django.shortcuts import get_object_or_404, redirect, render
 
-from django.shortcuts import render, get_object_or_404
-
-from django.shortcuts import render
+from .forms import StudentForm
 from .models import Student
 # Données temporaires : elles viendront de la base de données plus tard
 TEACHERS = [
@@ -85,3 +85,60 @@ def teacher_list(request):
 
 def liste_des_professeurs(request):
     return render(request, "students/enseignants.html")
+def student_create(request):
+    if request.method == "POST":
+        form = StudentForm(request.POST)
+
+        if form.is_valid():
+            student = form.save()
+            messages.success(request, f"{student} a été inscrit(e).")
+            return redirect("students:detail", id=student.id)
+
+    else:
+        form = StudentForm()
+
+    context = {
+        "form": form,
+        "title": "Inscrire un étudiant"
+    }
+
+    return render(request, "students/student_form.html", context)
+def student_update(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == "POST":
+        form = StudentForm(request.POST, instance=student)
+
+        if form.is_valid():
+            form.save()
+            messages.success(
+                request, f"La fiche de {student} a été mise à jour."
+            )
+            return redirect("students:detail", id=student.id)
+
+    else:
+        form = StudentForm(instance=student)
+
+    context = {
+        "form": form,
+        "title": f"Modifier {student}",
+        "student": student
+    }
+
+    return render(request, "students/student_form.html", context)
+def student_delete(request, id):
+    student = get_object_or_404(Student, id=id)
+
+    if request.method == "POST":
+        name = str(student)
+        student.delete()
+        messages.success(request, f"{name} a été supprimé(e).")
+        return redirect("students:list")
+
+    context = {"student": student}
+
+    return render(
+        request,
+        "students/student_confirm_delete.html",
+        context
+    )

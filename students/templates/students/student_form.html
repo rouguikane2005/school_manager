@@ -1,0 +1,21 @@
+{% block title %}{{ title }} · School Manager{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Enregistrer</button>
+        <a href="{% url 'students:list' %}">Annuler</a>
+    </form>
+{% endblock %}

@@ -2,6 +2,9 @@
 {% block title %}Enseignants · School Manager{% endblock %}
 {% block content %}
 <h1>Enseignants</h1>
+<p>
+    <a href="{% url 'teachers:create' %}">+ Ajouter un enseignant</a>
+</p>
 <p>{{ teachers|length }} enseignant{{ teachers|length|pluralize }}</p>
 <table>
 <tr><th>Prénom</th><th>Nom</th><th>Matière</th></tr>
