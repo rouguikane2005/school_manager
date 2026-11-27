@@ -1,4 +1,7 @@
-from django.http import Http404
+from django.db.models import Q
+
+from django.shortcuts import render, get_object_or_404
+
 from django.shortcuts import render
 from .models import Student
 # Données temporaires : elles viendront de la base de données plus tard
@@ -15,29 +18,66 @@ def home(request):
 } 
     return render(request, "students/home.html", context)
 
-def student_list(request):
-   students= Student.objects.all()
-   context = {"students": students}
-   return render(request, "students/student_list.html", context)
+STUDENTS = [
+    {
+      "id": 1,
+      "first_name": "Awa",
+     "last_name": "Diop", 
+     "email": "awa.diop@ecole.sn",
+     "classe": "L1", 
+     "active": True
+     },
+    {
+      "id": 2,
+     "first_name": "Moussa", 
+     "last_name": "Fall", 
+     "email": "moussa.fall@ecole.sn",
+         "classe": "L2", 
+         "active": True
+         },
+    {
+      "id": 3, 
+     "first_name": "Fatou",
+     "last_name": "Ndiaye",
+     "email": "fatou.ndiaye@ecole.sn",
+             "classe": "L1", 
+             "active": False
+             },
+]
 
+def student_list(request):
+    query = request.GET.get("q", "")
+    students = Student.objects.all()
+
+    if query:
+        students = students.filter(
+            Q(first_name__icontains=query) |
+            Q(last_name__icontains=query)
+        )
+
+    context = {
+        "students": students,
+        "query": query
+    }
+
+    return render(request, "students/student_list.html", context)
 
 def student_detail(request, id):
-    student = next((s for s in STUDENTS if s["id"] == int(id)), None)
-    if student is None:
-       raise Http404("Étudiant introuvable")
+    student = get_object_or_404(Student, id=id)
     context = {"student": student}
     return render(request, "students/student_detail.html", context)
-
 def about(request):
   return render(request, "students/about.html")
 
 def students_by_class(request, classe):
-  filtered = [s for s in STUDENTS if s['classe'] == classe]
-  for student in STUDENTS:
-    if student["classe"] == classe:
-     context = {"students": filtered,"classe": classe}
-  return render(request, "students/student_list.html", context)
+    students = Student.objects.filter(classe=classe)
 
+    context = {
+        "students": students,
+        "classe": classe
+    }
+
+    return render(request, "students/student_list.html", context)
 
 def teacher_list(request):
   context = {"teachers": TEACHERS}

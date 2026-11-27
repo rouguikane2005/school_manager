@@ -1,8 +1,15 @@
 {% extends "base.html" %}
 {% block title %}Accueil · School Manager{% endblock %}
+
 {% block content %}
+
 <h1>Bienvenue dans School Manager</h1>
+
 <p>Établissement : <strong>{{ school_name }}</strong></p>
-<p>Nombre d'etudiants : {{ nb_etudiants}}</p>
-<a href="{% url 'student_list' %}">Voir la liste des étudiants</a>
+
+<p>{{ nb_students }} étudiant{{ nb_students|pluralize }}</p>
+
+<p>Dont {{ nb_active }} actif{{ nb_active|pluralize }}</p>
+
+<a href="{% url 'students:list' %}">Voir la liste des étudiants</a>
 {% endblock %}
