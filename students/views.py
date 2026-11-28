@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -45,6 +46,7 @@ STUDENTS = [
              },
 ]
 
+@login_required
 def student_list(request):
     query = request.GET.get("q", "")
     students = Student.objects.all()
@@ -62,6 +64,7 @@ def student_list(request):
 
     return render(request, "students/student_list.html", context)
 
+@login_required
 def student_detail(request, id):
     student = get_object_or_404(Student, id=id)
     context = {"student": student}
@@ -69,6 +72,7 @@ def student_detail(request, id):
 def about(request):
   return render(request, "students/about.html")
 
+@login_required
 def students_by_class(request, classe):
     students = Student.objects.filter(classe=classe)
 
@@ -85,6 +89,8 @@ def teacher_list(request):
 
 def liste_des_professeurs(request):
     return render(request, "students/enseignants.html")
+
+@login_required
 def student_create(request):
     if request.method == "POST":
         form = StudentForm(request.POST)
@@ -102,7 +108,10 @@ def student_create(request):
         "title": "Inscrire un étudiant"
     }
 
+   
     return render(request, "students/student_form.html", context)
+
+@login_required
 def student_update(request, id):
     student = get_object_or_404(Student, id=id)
 
@@ -126,6 +135,8 @@ def student_update(request, id):
     }
 
     return render(request, "students/student_form.html", context)
+
+@login_required
 def student_delete(request, id):
     student = get_object_or_404(Student, id=id)
 
